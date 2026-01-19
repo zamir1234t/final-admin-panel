@@ -64,7 +64,7 @@ const getActiveIndexFromPath = useCallback((pathname: string): number => {
   const stopResizing = useCallback(() => {
     setIsResizing(false);
   }, []);
-
+// тут мы изменяем ширину сайдбара при перетаскивании мышью
   const resize = useCallback((e: MouseEvent) => {
     if (isResizing && sidebarRef.current) {
       const newWidth = e.clientX;
