@@ -1,6 +1,6 @@
 import React from 'react';
 import MenuItem from './MenuItem';
-import { House, Flag, Building2, CalendarClock, Utensils, MapPinned, Logs } from 'lucide-react';
+import { House, Flag, Building2, CalendarClock, Utensils, MapPinned, Logs, Pizza  } from 'lucide-react';
 import FooterMenu from '../setting/FooterMenu';
 import Snowfall from 'react-snowfall';
 import  useLocalStorage from './hook/hook'
@@ -19,6 +19,7 @@ const menuItems = [
   { to: '/resto', icon: Utensils, label: "ресторан" },
   { to: "/map", icon: MapPinned, label: "карта" },
   { to: "/category", icon: Logs, label: "категории" },
+  { to: "/Products", icon: Pizza , label: "продукты" },
 ];
 
 const SidebarMenu: React.FC<SidebarMenuProps> = ({ open, activeIndex, onItemClick }) => {

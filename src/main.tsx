@@ -10,6 +10,7 @@ import Resto from './restoran/resto.tsx';
 import Map from './map/map.tsx';
 import Category from './Category/Category.tsx';
 import { ThemeProvider } from './context/context.tsx';
+import Products from './Products/Products.tsx';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -23,6 +24,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="resto" element={<Resto />} />
           <Route path="map" element={<Map />} />
           <Route path="category" element={<Category />} />
+          <Route path='Products' element={<Products />} />
         </Route>
       </Routes>
     </BrowserRouter>

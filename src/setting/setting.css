@@ -1,10 +1,10 @@
 .panel-footer {
-  margin-top: 270px;
+  margin-top: 240px;
   padding-bottom: 20px;
   display: flex;
 }
 
-.drawer-overlay {
+/* .drawer-overlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -13,7 +13,7 @@
   background-color: rgba(0, 0, 0, 0.5);
   z-index: 9999;
   animation: fadein 0.5s;
-}
+} */
 
 .local-drawer {
   position: fixed;
@@ -54,6 +54,6 @@
 
 @media (max-width: 768px) {
   .panel-footer{
-    margin-top: 80px;
+    margin-top: 50px;
   }
 }

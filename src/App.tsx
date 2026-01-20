@@ -32,6 +32,7 @@ const getActiveIndexFromPath = useCallback((pathname: string): number => {
     if (pathname === '/resto' || pathname.includes('/resto')) return 4;
     if (pathname === '/map' || pathname.includes('/map')) return 5;
     if(pathname === '/category' || pathname.includes('/category')) return 6;
+    if (pathname === '/Products' || pathname.includes('/Products')) return 7;
     return 0;
   }, []) 
 
