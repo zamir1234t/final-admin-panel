@@ -37,23 +37,64 @@
   background-color: #f8f9fa;
 }
 
-.drawer-header button{
+.drawer-header button {
   background: none;
-                  border: none;
-                  cursor: pointer;
-                  padding: 4px;
-                  border-radius: 4px;
-                  
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
 }
 
-.drawer-content{
-   padding: 16px 0;
-              flex: 1;
-              overflow-y: auto;
+.drawer-content {
+  padding: 16px 0;
+  flex: 1;
+  overflow-y: auto;
 }
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #eee;
+  background: white;
+}
+
+.drawer-header button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.drawer-header button:hover {
+  background-color: #f5f5f5;
+}
+
+.drawer-content {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.drawer-help {
+  padding: 16px 20px;
+}
+
+.drawer-help-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 12px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
 
 @media (max-width: 768px) {
-  .panel-footer{
+  .panel-footer {
     margin-top: 50px;
   }
 }

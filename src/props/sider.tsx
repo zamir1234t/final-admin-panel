@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import MenuItem from './MenuItem';
 import { House, Flag, Building2, CalendarClock, Utensils, MapPinned, Logs, Pizza  } from 'lucide-react';
 import FooterMenu from '../setting/FooterMenu';
@@ -22,8 +22,43 @@ const menuItems = [
   { to: "/Products", icon: Pizza , label: "продукты" },
 ];
 
+
+
 const SidebarMenu: React.FC<SidebarMenuProps> = ({ open, activeIndex, onItemClick }) => {
   const [showSnow, setShowSnow] = useLocalStorage<boolean>('showShow', true)
+    const [isClosing, setIsClosing] = useState(false);
+
+  const handleItemClick = (index: number) => {
+    if (window.innerWidth < 768) {
+      // Начинаем процесс закрытия
+      setIsClosing(true);
+      
+      // Закрываем меню
+      document.body.classList.remove('dashBoard-all-slider-open');
+      document.querySelector('.dashBoard-all-slider')?.classList.remove('open');
+      
+      // Ждем завершения анимации
+      setTimeout(() => {
+        setIsClosing(false);
+        onItemClick(index);
+      }, 300);
+    } else {
+      onItemClick(index);
+    }
+  };
+    useEffect(() => {
+    if (!open && isClosing) {
+      // Принудительно сбрасываем позицию после закрытия
+      setTimeout(() => {
+        const menuItems = document.querySelectorAll('.menu-item, .icon-wrapper');
+        menuItems.forEach(item => {
+          item.classList.remove('active', 'open');
+          item.removeAttribute('style');
+        });
+      }, 350);
+    }
+  }, [open, isClosing]);
+
 
   const stopSnowfall = () => {
     setShowSnow(false);
@@ -44,7 +79,8 @@ const SidebarMenu: React.FC<SidebarMenuProps> = ({ open, activeIndex, onItemClic
           icon={item.icon}
           label={item.label}
           open={open}
-          onClick={onItemClick}
+          onClick={handleItemClick}
+          
         />
       ))}
 

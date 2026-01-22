@@ -5,6 +5,7 @@ import { PanelBottomClose } from 'lucide-react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Sider from './props/sider';
 import { useTheme } from './context/context'; 
+import MineContent from './res/MineContent';
 
 function App() {
   const [open, setOpen] = useState(true);
@@ -69,7 +70,7 @@ const getActiveIndexFromPath = useCallback((pathname: string): number => {
   const resize = useCallback((e: MouseEvent) => {
     if (isResizing && sidebarRef.current) {
       const newWidth = e.clientX;
-      if (newWidth >= 90 && newWidth <= 500) {
+      if (newWidth >= 85 && newWidth <= 500) {
         setSidebarWidth(newWidth);
         setOpen(newWidth >= 150);
       }
@@ -101,6 +102,20 @@ const getActiveIndexFromPath = useCallback((pathname: string): number => {
     }
   }, [open]);
 
+const renderContent = () => {
+    if (location.pathname === '/') {
+      return <MineContent />; 
+    }else {
+      return <Outlet />
+    }
+  };
+  
+  console.log(renderContent);
+  
+
+  
+
+
   return (
     <div className={`App ${theme}`} > 
       <div 
@@ -122,7 +137,6 @@ const getActiveIndexFromPath = useCallback((pathname: string): number => {
               className="flore d-flex m-2 center border-0"
               onClick={handleToggleClick}
               style={{ minWidth: '40px' }}
-              aria-label={open ? "Свернуть меню" : "Развернуть меню"}
             >
               <PanelBottomClose
                 className={`flesh icon ${open ? "icon-open" : "icon-closed"}`}
@@ -146,7 +160,7 @@ const getActiveIndexFromPath = useCallback((pathname: string): number => {
         
       </div>
       <div className="dash">
-        <Outlet />
+      {renderContent()}
       </div>
     </div>
   );

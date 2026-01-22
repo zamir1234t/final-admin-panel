@@ -1,33 +1,37 @@
-// context/context.tsx (пример)
+// context/context.tsx
 import React, { createContext, useState, useContext, useEffect } from 'react';
+import Theme from '../setting/constomizationTheme/theme'; 
+
+
 
 interface ThemeContextType {
-  theme: 'light' | 'dark';
+  theme: string;
   toggleTheme: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+  const [currentTheme, setCurrentTheme] = useState<string>(() => {
     const savedTheme = localStorage.getItem('theme');
-    return savedTheme === 'dark' ? 'dark' : 'light';
+    if (savedTheme === Theme.dark || savedTheme === Theme.light && savedTheme !== Theme.system ) {
+      return savedTheme;
+    }
+    return Theme.light;
   });
 
   useEffect(() => {
-    document.body.className = theme;
-    localStorage.setItem('theme', theme);
-  }, [theme]);
+    document.body.className = currentTheme;
+    localStorage.setItem('theme', currentTheme);
+  }, [currentTheme]);
 
   const toggleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(newTheme);
-    document.body.className = newTheme;
-    localStorage.setItem('theme', newTheme);
+    const newTheme = currentTheme === Theme.light ? Theme.dark : Theme.light;
+    setCurrentTheme(newTheme);
   };
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme: currentTheme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );

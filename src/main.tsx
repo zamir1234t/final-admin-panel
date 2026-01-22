@@ -17,7 +17,7 @@ createRoot(document.getElementById('root')!).render(
    <ThemeProvider>
      <BrowserRouter>
       <Routes>
-        <Route path="/" element={<App />}>
+        <Route path="/"  element={<App />}>
           <Route path="test" element={<Test />} />
           <Route path="city" element={<City />} />
           <Route path="work" element={<Work />} />
