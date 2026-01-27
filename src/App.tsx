@@ -110,12 +110,6 @@ const renderContent = () => {
     }
   };
   
-  console.log(renderContent);
-  
-
-  
-
-
   return (
     <div className={`App ${theme}`} > 
       <div 
