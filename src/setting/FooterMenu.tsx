@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Settings, Moon, Sun, HelpCircle, X, WifiSync, Power, ChevronRight } from 'lucide-react';
+import { Settings, Moon, Sun, HelpCircle, X, WifiSync, Power, ChevronRight,} from 'lucide-react';
 import { useTheme } from '../context/context';
 import{  helpContents } from '../setting/helpContent/help';
 import './setting.css'

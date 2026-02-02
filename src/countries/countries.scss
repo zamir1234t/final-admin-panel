@@ -7,7 +7,7 @@
 .countries ul{
   position: absolute;
   left: 50%;
-  top: 60%;               
+  top: 400vh;               
   transform: translate(-50%, -50%); 
   display: block;
   list-style: none;
@@ -26,6 +26,17 @@
     input{
        display: block;
     }
+}
+
+.view {
+  button{
+    border-radius: 5px;
+    border: none;
+    width: 150px;
+    padding: 10px;
+   background: skyblue;
+  }
+  flex-direction: column;
 }
 
 @media (max-width: 768px){
