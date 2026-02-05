@@ -1,18 +1,14 @@
 .home p::-moz-selection{
-    background: #000;
-    color: #fff;
+    background: green;
 }
 .home p::selection{
-    background: #000;
-    color: #fff;
+    background: green;
 }
 
 .home-2 h1::-moz-selection{
-    background: #8a0101;
-    color: #fff;
+    background: green;
 }
 
 .home-2 h1::selection{  
-    background: #760606;
-    color: #fff;
+    background: green;
 }

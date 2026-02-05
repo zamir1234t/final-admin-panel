@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import './countries.scss';
 import { getCountries } from './api/api';
 
+
 function Countries() {
   const resp = getCountries();
   const apiInitial = resp?.data ?? [];
@@ -12,7 +13,7 @@ function Countries() {
       if (typeof raw === 'string' && raw.length) {
         return JSON.parse(raw);
       } else {
-        return apiInitial ? [...apiInitial] : [];
+       return apiInitial ? [...apiInitial] : [];
       }
     } catch (e) {
       console.error(e);
@@ -33,8 +34,8 @@ function Countries() {
 
   const cancelEdit = () => {
     setEditingId(null);
-    setForm({ name: '', createdAt: '', updatedAt: '' });
-  };
+    setForm({ name: '', createdAt: '', updatedAt: '' })
+  }
 
   const saveEdit = () => {
     setCountries((prev: typeof countries) =>
@@ -65,23 +66,32 @@ function Countries() {
           if (!localRaw || localRaw === serialized) {
             setCountries(Array.isArray(newData) ? [...newData] : []);
           } else {
-            setCountries(Array.isArray(newData) ? [...newData] : []);
+            setCountries((prev: typeof countries) => {
+              const setNew = new Set(Array.isArray(newData) ?? [] ? newData.map((c: typeof countries[0]) => c.id) : []);
+              return prev.map((c: typeof countries[0]) =>
+                setNew.has(c.id)
+                  ? (newData.find((nc: typeof countries[0]) => nc.id === c.id) || c)
+                  : c
+              );
+            })
           }
         }
       } catch (e) {
         console.error(e);
       }
-    };
+    }
 
     check();
     const id = setInterval(check, 2000);
     return () => clearInterval(id);
   }, []);
   // цикл до 100 стран while
-  while (countries.length < 100) {
-    // countries.push({ id: countries.length + 1, name: `Страна ${countries.length + 1}`, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() });
-    countries.map.push({ id: countries.length + 1, name: `Страна ${countries.length + 1}`, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() })
+ useEffect(() =>  {
+   while (countries.length < 100) {
+    countries.push({ id: countries.length + 1, name: `Страна ${countries.length + 1}`, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() });
+    break
   }
+ }, [countries])
 
   return (
     <div className="countries">
@@ -121,6 +131,11 @@ function Countries() {
           ))}
         </ul>
       )}
+     <div className="line-all">
+      <div className="country">
+     
+      </div>
+     </div>
     </div>
   );
 }
