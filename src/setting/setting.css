@@ -2,6 +2,9 @@
   margin-top: 190px;
   padding-bottom: 20px;
   display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  line-height: 1;
 }
 
 /* .drawer-overlay {
@@ -13,6 +16,10 @@
   background-color: rgba(0, 0, 0, 0.5);
   z-index: 9999;
   animation: fadein 0.5s;
+} */
+
+/* .panel-footer span:autofill{
+  margin-top: 20px;
 } */
 
 .local-drawer {
@@ -43,6 +50,11 @@
   cursor: pointer;
   padding: 4px;
   border-radius: 4px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  color: inherit;
+  font: inherit;
 }
 
 .drawer-content {
@@ -67,6 +79,11 @@
   padding: 4px;
   border-radius: 4px;
   transition: background-color 0.2s;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  color: inherit;
+  font: inherit;
 }
 
 .drawer-header button:hover {
@@ -91,6 +108,8 @@
   background-color: #f8f9fa;
   border-radius: 8px;
 }
+
+
 
 
 @media (max-width: 768px) {

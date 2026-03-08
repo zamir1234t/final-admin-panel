@@ -110,6 +110,30 @@ const renderContent = () => {
       return <Outlet />
     }
   };
+
+
+useEffect(() => {
+  const desiredIndex = getActiveIndexFromPath(location.pathname);
+  
+  if (activeIndex !== desiredIndex) {
+    const timeoutId = setTimeout(() => {
+      setActiveIndex(desiredIndex);
+      localStorage.setItem("activeButtonIndex", String(desiredIndex));
+      
+    if (window.innerWidth < 768) {
+      setOpen(false);
+      setSidebarWidth(85);
+    }
+      // если хочешь чтобы меню закрывалось при смене страницы или того меняя router свой просто убери if (window.innerWidth < 768) {
+      //   setOpen(false}  setSidebarWidth(85); вот и все  //
+    }, 0);
+    
+    return () => clearTimeout(timeoutId);
+  } else {
+    localStorage.setItem("activeButtonIndex", String(desiredIndex));
+  }
+}, [location.pathname, activeIndex, getActiveIndexFromPath]);
+
   
   return (
     <div className={`App ${theme}`} > 

@@ -54,7 +54,6 @@ const FooterMenu: React.FC<FooterMenuProps> = ({ open, onStopSnow, onStartSnow }
     <>
       {showWave && <div className="theme-wave" />}
       
-      {/* КНОПКА */}
       <div className={`panel-footer ${theme}`} >
         <div 
           onClick={() => setIsDrawerOpen(true)}
@@ -79,7 +78,7 @@ const FooterMenu: React.FC<FooterMenuProps> = ({ open, onStopSnow, onStartSnow }
           }}
         >
           <Settings size={20} />
-          {open && <span style={{ marginLeft: '12px' }}>Настройки</span>}
+          {open && <span className='setting' style={{ marginLeft: '12px' }}>Настройки</span>}
         </div>
       </div>
 
@@ -99,7 +98,7 @@ const FooterMenu: React.FC<FooterMenuProps> = ({ open, onStopSnow, onStartSnow }
                     onClick={() => setShowHelp(false)}
                     
                   >
-                    <ChevronRight style={{ transform: 'rotate(180deg)' }} size={20} />
+                    <ChevronRight style={{ transform: 'rotate(180deg)', color: 'black' }} size={20} />
                   </button>
                 )}
                 <h3 style={{ margin: 0, fontSize: '18px', color: '#333' }}>
@@ -110,7 +109,7 @@ const FooterMenu: React.FC<FooterMenuProps> = ({ open, onStopSnow, onStartSnow }
                 setIsDrawerOpen(false);
                 setShowHelp(false);
               }}>
-                <X size={20} />
+                <X size={20} style={{color: 'black'}} />
               </button>
             </div>
 

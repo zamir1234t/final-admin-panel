@@ -1,14 +1,31 @@
-.home p::-moz-selection{
-    background: green;
-}
-.home p::selection{
-    background: green;
-}
+// .home p::-moz-selection{
+//     background: green;
+// }
+// .home p::selection{
+//     background: green;
+// }
 
-.home-2 h1::-moz-selection{
-    background: green;
-}
+// .home-2 h1::-moz-selection{
+//     background: green;
+// }
 
-.home-2 h1::selection{  
-    background: green;
+// .home-2 h1::selection{  
+//     background: green;
+// }
+
+@if home p == home-2 h1 == 'green' {
+    .home p::-moz-selection{
+        background: green;
+    }
+    .home p::selection{
+        background: green;
+    }
+    
+    .home-2 h1::-moz-selection{
+        background: green;
+    }
+    
+    .home-2 h1::selection{  
+        background: green;
+    }
 }

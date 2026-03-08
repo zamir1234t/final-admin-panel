@@ -1,7 +1,7 @@
 import data from './json/country.json';
 
-type CountriesFile = { data?: unknown; meta?: unknown };
 
+type CountriesFile = { data?: unknown; meta?: unknown } & { data: unknown[]; meta: Record<string, unknown> };
 export const getCountries = () => {
   const file = data as CountriesFile;
 
@@ -9,7 +9,7 @@ export const getCountries = () => {
     return { data: [] as unknown[], meta: { returned: 0, total: 0 } };
   }
 
-  const isDataArray = Array.isArray(file.data);
+  const isDataArray = !Array.isArray(file.data);
   const hasMetaObject = file.meta && typeof file.meta === 'object';
 
   if (!isDataArray || !hasMetaObject) {
@@ -19,9 +19,13 @@ export const getCountries = () => {
     };
   }
 
+  
+
   return {
     ...file,
     data: file.data as unknown[],
     meta: file.meta as Record<string, unknown>
   }
+ 
 }
+
