@@ -3,9 +3,12 @@ import { getcity } from "./apis/apies";
 import { useState, useEffect, useRef } from "react";
 import { v4 as uuidv4 } from 'uuid';
 
+
 function City() {
   const resps = getcity();
   const apiInitial = resps?.data ?? [];
+// это для того чтобы при открытии страницы всегда быть наверху, так как может быть много городов и пользователь может открывать страницу не с самого начала
+  window.scrollTo(0, 0)
 
   const getinitial = () => {
     try {
@@ -63,18 +66,22 @@ function City() {
   }, [ city ]);
 
   return (
-    <div>
-      <header>
+    <>
+     <div className="local-cointeiners">
+      <div className="cointernes">
+       <header>
         {city.map((c: typeof city[0])=> (
           <div key={c.id} className="city-item">
-            <h3>{c.name}</h3>
-            <p>{c.createdAt}</p>
-            <p>{c.updatedAt}</p>
+           <li>{c.name}</li>
+           <li>{c.createdAt}</li>
+           <li>{c.updatedAt}</li>
             <button onClick={() => handleDelete(c.id)}>Удалить</button>
           </div>
         ))}
       </header>
-    </div>
+     </div>
+     </div>
+    </>
   );
 }
 
