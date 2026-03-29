@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Settings, Moon, Sun, HelpCircle, X, WifiSync, Power, ChevronRight,} from 'lucide-react';
+import { Settings, Moon, Sun, HelpCircle, X, WifiSync, Power, ChevronRight, } from 'lucide-react';
 import { useTheme } from '../context/context';
-import{  helpContents } from '../setting/helpContent/help';
+import { helpContents } from '../setting/helpContent/help';
 import './setting.css'
 
 interface FooterMenuProps {
@@ -12,31 +12,29 @@ interface FooterMenuProps {
 
 const FooterMenu: React.FC<FooterMenuProps> = ({ open, onStopSnow, onStartSnow }) => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [showHelp, setShowHelp] = useState(false); 
+  const [showHelp, setShowHelp] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
   const [showWave, setShowWave] = useState(false);
 
-  const resets = () => {
-    const confirmed = window.confirm(
-      'Подтвердите сброс\n\nВы уверены, что хотите сбросить настройки?'
-    );
-    if (confirmed) {
-      localStorage.clear();
-      window.location.reload();
-    }
+  const doReset = () => {
+    const sidebarState = localStorage.getItem('sidebarState');
+    if (sidebarState !== null) localStorage.setItem('sidebarState', sidebarState);
+    window.location.reload();
+     window.localStorage.removeItem('theme');
   }
 
   const menuItems = [
-    { 
-      icon: HelpCircle, 
-      label: 'Помощь', 
+    {
+      icon: HelpCircle,
+      label: 'Помощь',
       onClick: () => setShowHelp(true),
-      hasArrow: true 
+      hasArrow: true
     },
-    { icon: WifiSync, label: 'Сбросить настройки', onClick: resets, color: '#ffc107' },
+    { icon: WifiSync, label: 'Сбросить настройки', onClick: () => setConfirmOpen(true), color: '#ffc107' },
     { icon: X, label: 'Отключить снег', onClick: () => { onStopSnow(); }, },
     { icon: Power, label: 'Включить снег', onClick: () => { onStartSnow(); }, },
-    { 
+    {
       icon: theme === 'light' ? Sun : Moon,
       label: theme === 'light' ? 'Темная тема' : 'Светлая тема',
       onClick: () => {
@@ -47,15 +45,14 @@ const FooterMenu: React.FC<FooterMenuProps> = ({ open, onStopSnow, onStartSnow }
     },
   ];
 
-  // Содержимое помощи
-  const helpContent =  helpContents
+  const helpContent = helpContents
 
   return (
     <>
       {showWave && <div className="theme-wave" />}
-      
+
       <div className={`panel-footer ${theme}`} >
-        <div 
+        <div
           onClick={() => setIsDrawerOpen(true)}
           style={{
             display: 'flex',
@@ -82,7 +79,6 @@ const FooterMenu: React.FC<FooterMenuProps> = ({ open, onStopSnow, onStartSnow }
         </div>
       </div>
 
-      {/* DRAWER */}
       {isDrawerOpen && (
         <>
           <div className='drawer' onClick={() => {
@@ -96,7 +92,6 @@ const FooterMenu: React.FC<FooterMenuProps> = ({ open, onStopSnow, onStartSnow }
                 {showHelp && (
                   <button
                     onClick={() => setShowHelp(false)}
-                    
                   >
                     <ChevronRight style={{ transform: 'rotate(180deg)', color: 'black' }} size={20} />
                   </button>
@@ -109,13 +104,12 @@ const FooterMenu: React.FC<FooterMenuProps> = ({ open, onStopSnow, onStartSnow }
                 setIsDrawerOpen(false);
                 setShowHelp(false);
               }}>
-                <X size={20} style={{color: 'black'}} />
+                <X size={20} style={{ color: 'black' }} />
               </button>
             </div>
 
             <div className={`drawer-content ${theme}`}>
               {showHelp ? (
-                // Контент помощи
                 <div className='drawer-help'>
                   <div className='drawer-help-header' >
                     <HelpCircle size={24} color="#9730ca" />
@@ -125,34 +119,34 @@ const FooterMenu: React.FC<FooterMenuProps> = ({ open, onStopSnow, onStartSnow }
                   </div>
 
                   {helpContent.map((item, index) => (
-                    <div 
+                    <div
                       key={index}
                       style={{
                         marginBottom: '20px',
                         paddingBottom: '20px',
                       }}
                     >
-                      <h4 style={{ 
-                        margin: '0 0 8px 0', 
+                      <h4 style={{
+                        margin: '0 0 8px 0',
                         fontSize: '16px',
                         color: '#333',
                         fontWeight: '500'
                       }}>
                         {item.title}
                       </h4>
-                      <p style={{ 
-                        margin: 0, 
+                      <p style={{
+                        margin: 0,
                         fontSize: '14px',
                         color: '#666',
                         lineHeight: '1.5'
                       }}>
                         {item.content}
                       </p>
+                      <code>{item.code}</code>
                     </div>
                   ))}
                 </div>
               ) : (
-                // Обычное меню настроек
                 menuItems.map((item, index) => (
                   <div
                     key={index}
@@ -177,8 +171,8 @@ const FooterMenu: React.FC<FooterMenuProps> = ({ open, onStopSnow, onStartSnow }
                       e.currentTarget.style.borderLeftColor = 'transparent';
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center',  userSelect: 'none' }}>
-                      <item.icon size={20} style={{ marginRight: '12px', opacity: 0.8}} />
+                    <div style={{ display: 'flex', alignItems: 'center', userSelect: 'none' }}>
+                      <item.icon size={20} style={{ marginRight: '12px', opacity: 0.8 }} />
                       <span>{item.label}</span>
                     </div>
                     {item.hasArrow && <ChevronRight size={16} opacity={0.5} />}
@@ -190,6 +184,24 @@ const FooterMenu: React.FC<FooterMenuProps> = ({ open, onStopSnow, onStartSnow }
         </>
       )}
 
+      {/* Confirm Modal */}
+      {confirmOpen && (
+        <div className="confirm-backdrop" onClick={() => setConfirmOpen(false)} >
+          <div className="confirm-modal" onClick={(e) => e.stopPropagation()} >
+            <h3 style={{ margin: 0, marginBottom: 8, color: '#333' }}>Подтвердите сброс</h3>
+            <p style={{ margin: 0, marginBottom: 16, color: '#555' }}>
+              Вы уверены, что хотите сбросить настройки?
+            </p>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+              <button onClick={() => setConfirmOpen(false)} className='border border-success text-success rounded' style={{ padding: '8px 12px' }}>Отмена</button>
+              <button onClick={() => { doReset(); }} style={{ padding: '8px 12px', background: '#d9534f', color: '#fff', border: 'none', borderRadius: 4 }}>
+                Сбросить
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <style>{`
         @keyframes fadeIn {
           from { opacity: 0; }
@@ -199,8 +211,6 @@ const FooterMenu: React.FC<FooterMenuProps> = ({ open, onStopSnow, onStartSnow }
           from { transform: translateX(100%); }
           to { transform: translateX(0); }
         }
-        
-        
       `}</style>
     </>
   );

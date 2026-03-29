@@ -11,7 +11,7 @@ export const getcity = () => {
     try{
         if (files.data && Array.isArray(files.data)) {
             return {
-                ...files,
+                ...files as Record<string, unknown>,
                 data: files.data as unknown[],
                 meta: files.meta as Record<string, unknown>
             }

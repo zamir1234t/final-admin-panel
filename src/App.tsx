@@ -14,7 +14,11 @@ function App() {
     return saved !== null ? saved === 'true' : true;
   });
 
-  const [sidebarWidth, setSidebarWidth] = useState(250);
+  const [sidebarWidth, setSidebarWidth] = useState(() => {
+    const saved = localStorage.getItem('sidebarOpen');
+    if (window.innerWidth < 768) return 85;
+    return saved !== null && saved === 'true' ? 250 : 85;
+  });
   const [isResizing, setIsResizing] = useState(false);
   const sidebarRef = useRef<HTMLDivElement>(null);
   const location = useLocation();

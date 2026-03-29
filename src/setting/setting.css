@@ -109,7 +109,23 @@
   border-radius: 8px;
 }
 
+.confirm-backdrop{
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 50;
+}
 
+.confirm-modal{
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  width: 360px;
+  max-width: 90%;
+}
 
 
 @media (max-width: 768px) {
